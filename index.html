@@ -76,6 +76,8 @@ const loadAll=()=>render();
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=v=>v===''||v==null?null:Number(v);
 
+const TC={'一般':'#A8A77A','火':'#EE8130','水':'#6390F0','電':'#F7D02C','草':'#7AC74C','冰':'#96D9D6','格鬥':'#C22E28','毒':'#A33EA1','地面':'#E2BF65','飛行':'#A98FF3','超能力':'#F95587','超能':'#F95587','蟲':'#A6B91A','岩石':'#B6A136','幽靈':'#735797','龍':'#6F35FC','惡':'#705746','鋼':'#B7B7CE','妖精':'#D685AD'};
+function tg(t){const c=TC[t];if(!c)return `<i class="tag">${esc(t)}</i>`;const n=parseInt(c.slice(1),16),l=(((n>>16)&255)*299+((n>>8)&255)*587+(n&255)*114)/1000;return `<i class="tag" style="background:${c};color:${l>150?'#222':'#fff'}">${esc(t)}</i>`}
 function render(){
  const q=$('q').value.trim().toLowerCase(),ft=$('ft').value,so=$('so').value;
  const types=[...new Set(cards.map(c=>c.type).filter(Boolean))];
@@ -86,14 +88,14 @@ function render(){
  l.sort((a,b)=>so==='name'?a.name.localeCompare(b.name,'zh-Hant'):so==='new'?b.id-a.id:(b[so]??-1)-(a[so]??-1));
  $('cnt').textContent=`共 ${cards.length} 張`+(l.length!==cards.length?`・顯示 ${l.length}`:'');
  $('em').hidden=cards.length>0;$('em').textContent=canEdit?'還沒有卡片，按「＋ 新增卡片」上傳第一張吧！':'目前還沒有卡片。';
- $('g').innerHTML=l.map(c=>`<div class="c" data-id="${c.id}"><img src="${c.img}" alt="${esc(c.name)}"><div><b>${esc(c.name)}</b><span>${c.type?`<i class="tag">${esc(c.type)}</i> `:''}${c.hp!=null?'HP '+c.hp:''}</span></div></div>`).join('');
+ $('g').innerHTML=l.map(c=>`<div class="c" data-id="${c.id}"><img src="${c.img}" alt="${esc(c.name)}"><div><b>${esc(c.name)}</b><span>${c.type?`${tg(c.type)} `:''}${c.hp!=null?'HP '+c.hp:''}</span></div></div>`).join('');
 }
 function view(id){
  const c=cards.find(x=>x.id===id);if(!c)return;
  const par=c.from&&cards.find(x=>x.name===c.from),kids=cards.filter(x=>x.from===c.name&&c.name);
  const lk=(a,t)=>a.length?`<div class="links">${t} ${a.map(x=>`<button data-go="${x.id}">${esc(x.name)}</button>`).join('')}</div>`:'';
  $('vb').innerHTML=`<img class="big" src="${c.img}" alt="">
- <h2 style="margin:0">${esc(c.name)} ${c.type?`<i class="tag">${esc(c.type)}</i>`:''}</h2>
+ <h2 style="margin:0">${esc(c.name)} ${c.type?`${tg(c.type)}`:''}</h2>
  <div class="st"><div><b>${c.hp??'–'}</b><span>HP</span></div><div><b>${c.atk??'–'}</b><span>攻擊</span></div><div><b>${c.def??'–'}</b><span>防禦</span></div><div><b>${c.spd??'–'}</b><span>速度</span></div></div>
  ${c.move?`<div><b>招式：</b>${esc(c.move)}</div>`:''}
  ${c.from?(par?lk([par],'進化自：'):`<div><b>進化自：</b>${esc(c.from)}（尚未收錄）</div>`):''}
