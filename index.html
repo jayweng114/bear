@@ -76,8 +76,8 @@ const loadAll=()=>render();
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=v=>v===''||v==null?null:Number(v);
 
-const TC={'一般':'#A8A77A','火':'#EE8130','水':'#6390F0','電':'#F7D02C','草':'#7AC74C','冰':'#96D9D6','格鬥':'#C22E28','毒':'#A33EA1','地面':'#E2BF65','飛行':'#A98FF3','超能力':'#F95587','超能':'#F95587','蟲':'#A6B91A','岩石':'#B6A136','幽靈':'#735797','龍':'#6F35FC','惡':'#705746','鋼':'#B7B7CE','妖精':'#D685AD'};
-function tg(t){const c=TC[t];if(!c)return `<i class="tag">${esc(t)}</i>`;const n=parseInt(c.slice(1),16),l=(((n>>16)&255)*299+((n>>8)&255)*587+(n&255)*114)/1000;return `<i class="tag" style="background:${c};color:${l>150?'#222':'#fff'}">${esc(t)}</i>`}
+const TC={'一般': '#AEAEAE', '火': '#FFA767', '水': '#64C6F7', '電': '#E8D401', '草': '#9AC30D', '冰': '#60E8F4', '格鬥': '#EF696A', '毒': '#AB7ACB', '地面': '#C8A841', '飛行': '#64A6F0', '超能力': '#EC7FF4', '蟲': '#51CC5A', '岩石': '#FBC726', '幽靈': '#756EB4', '龍': '#FE8858', '惡': '#6881D5', '鋼': '#808AA5', '妖精': '#FD779A', '超能': '#EC7FF4'};
+function tg(t){const c=TC[t];if(!c)return `<i class="tag">${esc(t)}</i>`;const n=parseInt(c.slice(1),16),l=(((n>>16)&255)*299+((n>>8)&255)*587+(n&255)*114)/1000;return `<i class="tag" style="background:${c};color:${l>190?'#222':'#fff'}">${esc(t)}</i>`}
 function render(){
  const q=$('q').value.trim().toLowerCase(),ft=$('ft').value,so=$('so').value;
  const types=[...new Set(cards.map(c=>c.type).filter(Boolean))];
