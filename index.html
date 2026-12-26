@@ -63,7 +63,7 @@ label{font-size:12px;color:var(--mu);display:grid;gap:3px}
 
 <dialog id="vd"><div class="in" id="vb"></div></dialog>
 <dialog id="fd"><form method="dialog" class="in" id="fm" onsubmit="return false">
-<label>卡片種類<select id="kd"><option value="char">角色卡</option><option value="item">道具卡</option></select></label>
+<label>卡片種類<select id="kd"><option value="char">角色卡</option><option value="item">其他</option></select></label>
 <label>卡片照片<input type="file" id="img" accept="image/*"></label>
 <img class="big" id="pv" hidden alt="預覽">
 <div class="row" style="grid-template-columns:2fr 1fr"><label>名稱<input id="nm" required placeholder="例：醫生熊"></label><label>類型<input id="tp" list="tpl" placeholder="一般／鐵／妖精"></label></div>
@@ -94,7 +94,7 @@ function tg(t){const u=normType(t),c=TC[u],s=esc(u);if(!c)return `<i class="tag"
 function render(){
  const q=$('q').value.trim().toLowerCase(),ft=$('ft').value,so=$('so').value;
  const cn={char:cards.filter(c=>kd(c)==='char').length,item:cards.filter(c=>kd(c)==='item').length};
- $('tabs').innerHTML=[['char','角色卡'],['item','道具卡']].map(([k,n])=>`<button class="tab${k===kind?' on':''}" data-kind="${k}">${n}<i>${cn[k]}</i></button>`).join('');
+ $('tabs').innerHTML=[['char','角色卡'],['item','其他']].map(([k,n])=>`<button class="tab${k===kind?' on':''}" data-kind="${k}">${n}<i>${cn[k]}</i></button>`).join('');
  const cur=cards.filter(c=>kd(c)===kind);
  const types=[...new Set(cur.map(c=>c.type).filter(Boolean))];
  $('ft').innerHTML='<option value="">全部類型</option>'+types.map(t=>`<option ${t===ft?'selected':''}>${esc(t)}</option>`).join('');
@@ -104,7 +104,7 @@ function render(){
  l.sort((a,b)=>so==='name'?a.name.localeCompare(b.name,'zh-Hant'):so==='new'?b.id-a.id:(b[so]??-1)-(a[so]??-1));
  shownIds=l.map(c=>c.id);
  $('cnt').textContent=`共 ${cur.length} 張`+(l.length!==cur.length?`・顯示 ${l.length}`:'');
- $('em').hidden=cur.length>0;$('em').textContent=canEdit?`還沒有${kind==='item'?'道具卡':'角色卡'}，按「＋ 新增卡片」上傳第一張吧！`:`目前還沒有${kind==='item'?'道具卡':'角色卡'}。`;
+ $('em').hidden=cur.length>0;$('em').textContent=canEdit?`還沒有${kind==='item'?'其他卡片':'角色卡'}，按「＋ 新增卡片」上傳第一張吧！`:`目前還沒有${kind==='item'?'其他卡片':'角色卡'}。`;
  $('g').innerHTML=l.map(c=>`<div class="c" data-id="${c.id}"><img src="${c.img}" alt="${esc(c.name)}"><div><b>${esc(c.name)}</b><span>${c.type?`${tg(c.type)} `:''}${c.hp!=null?'HP '+c.hp:''}</span></div></div>`).join('');
 }
 function nav(id){const i=shownIds.indexOf(id);return i<0||shownIds.length<2?'':`<div class="nav"><button data-nav="-1" aria-label="上一張">‹</button><span>${i+1} / ${shownIds.length}</span><button data-nav="1" aria-label="下一張">›</button></div>`}
